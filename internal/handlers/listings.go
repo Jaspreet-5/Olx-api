@@ -138,6 +138,7 @@ func (lh ListingHandler) Upload(w http.ResponseWriter, r *http.Request) {
 	responseData := map[string]string{
 		"id": id,
 	}
-	response := httpx.Response(true, "Prouduct uploaded!", responseData)
+
+	response := httpx.ResponseBody(true, "Prouduct uploaded!", responseData)
 	json.NewEncoder(w).Encode(response)
 }

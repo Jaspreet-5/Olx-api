@@ -1,17 +1,18 @@
 package httpx
 
-type resource map[string]string
-
-type response struct {
-	success  bool
-	message  string
-	resource resource
+type Response struct {
+	Success  bool   `json:"success"`
+	Message  string `json:"message"`
+	Resource any    `json:"resource"`
 }
 
-func Response(success bool, msg string, resourceBody resource) *response {
-	return &response{
-		success:  success,
-		message:  msg,
-		resource: resourceBody,
+func ResponseBody(success bool, msg string, resource any) *Response {
+	if resource == nil {
+		resource = []any{}
+	}
+	return &Response{
+		Success:  success,
+		Message:  msg,
+		Resource: resource,
 	}
 }
