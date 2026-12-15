@@ -12,9 +12,7 @@ type Config struct {
 }
 
 func MustLoad() Config {
-	if err := godotenv.Load(); err != nil {
-		panic("Something wrong with Environment variables, Didn't load!")
-	}
+	godotenv.Load()
 
 	port := os.Getenv("PORT")
 	if port == "" {
@@ -27,7 +25,7 @@ func MustLoad() Config {
 	}
 
 	return Config{
-		Port:        "3000",
+		Port:        port,
 		DatabaseUrl: dbUrl,
 	}
 }
