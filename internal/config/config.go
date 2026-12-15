@@ -27,7 +27,7 @@ func MustLoad() Config {
 	}
 
 	return Config{
-		Port:        ":3000",
+		Port:        "3000",
 		DatabaseUrl: dbUrl,
 	}
 }

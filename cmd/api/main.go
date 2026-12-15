@@ -45,7 +45,7 @@ func main() {
 	handler := middleware.RequestId(mux)
 
 	srv := &http.Server{
-		Addr:         config.Port,
+		Addr:         ":" + config.Port,
 		ReadTimeout:  time.Second * 10,
 		WriteTimeout: time.Second * 30,
 		IdleTimeout:  time.Second * 60,
